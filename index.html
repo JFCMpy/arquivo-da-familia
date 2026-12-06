@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>Documentos da família</title>
+<title>Documentos - histórico de conversa do WhatsApp Raul e Marise</title>
 <style>
 :root{--fs:20px;--g:#0b6e4f;--g2:#e7f3ee;--ink:#1b1b1b;--mut:#555;--bg:#fbf8f2;--card:#fff;--line:#e2ddd3}
 *{box-sizing:border-box}
@@ -156,7 +156,7 @@ async function start(){
   route();
 }
 function showLogin(msg){
-  root.innerHTML = `<div id="login"><div style="font-size:3rem">🔒</div><h1>Documentos da família</h1>
+  root.innerHTML = `<div id="login"><div style="font-size:3rem">🔒</div><h1>Documentos - histórico de conversa do WhatsApp Raul e Marise</h1>
   <p class="lead">Digite a senha que você recebeu. Você só precisa fazer isso uma vez neste aparelho.</p>
   ${msg ? `<p class="err">${esc(msg)}</p>` : ''}
   <form id="lf"><label for="pw" style="font-weight:600">Senha</label><input id="pw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
@@ -183,7 +183,7 @@ function copyBtn(v){ return `<button class="copy" data-copy="${esc(v)}" aria-lab
 
 function home(){
   const h = new Date().getHours(); const ola = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-  root.innerHTML = `<div class="wrap"><h1>${ola}${SITE.nome ? ', ' + esc(SITE.nome) : ''}! 🌷</h1><p class="lead">Toque no que você quer ver:</p>
+  root.innerHTML = `<div class="wrap"><h1>${ola}${SITE.nome ? ', ' + esc(SITE.nome) : ''}! 🌷</h1><p class="lead" style="margin-bottom:0">Documentos - histórico de conversa do WhatsApp Raul e Marise</p><p class="lead">Toque no que você quer ver:</p>
   <div class="tiles">${TILES.map(([id, ic, t, s]) => `<a class="tile" href="${id === 'conversa' ? fileURL(SITE.conversa) : '#' + id}" ${id === 'conversa' ? 'data-chat="1"' : ''}><span class="ic">${ic}</span><span><b>${t}</b><span>${s}</span></span></a>`).join('')}</div>
   <div class="foot"><span>Tamanho da letra:</span><button onclick="setFs(-2)" aria-label="Diminuir letra">A−</button><button onclick="setFs(2)" aria-label="Aumentar letra">A+</button>
   <span style="flex:1"></span><button id="sair">Sair deste aparelho</button></div></div>`;
